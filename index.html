@@ -1,0 +1,902 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Portfolio</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', 'Times New Roman', serif;
+            background: linear-gradient(to bottom, #1a1612 0%, #2a2420 100%);
+            color: #f5f5f0;
+            overflow-x: hidden;
+        }
+
+        /* Navigation - Side Style */
+        nav {
+            position: fixed;
+            left: 0;
+            top: 0;
+            height: 100vh;
+            width: 250px;
+            background: rgba(26, 22, 18, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-right: 2px solid rgba(139, 195, 74, 0.3);
+            display: flex;
+            flex-direction: column;
+            padding: 3rem 2rem;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #8bc34a;
+            margin-bottom: 3rem;
+            text-align: center;
+            font-family: 'Courier New', monospace;
+        }
+
+        .nav-links {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: #d4c5b0;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 1rem;
+            border-radius: 8px;
+            transition: all 0.3s;
+            text-align: center;
+            border: 1px solid transparent;
+        }
+
+        .nav-links a:hover {
+            color: #8bc34a;
+            background: rgba(139, 195, 74, 0.1);
+            border-color: rgba(139, 195, 74, 0.3);
+        }
+
+        /* Main Content Area */
+        .main-content {
+            margin-left: 250px;
+            padding: 0;
+        }
+
+        /* Hero Section - Different Layout */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 4rem 5%;
+            text-align: center;
+            position: relative;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 300px;
+            background: radial-gradient(circle at center, rgba(139, 195, 74, 0.15) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .profile-section {
+            margin-bottom: 3rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .profile-image-wrapper {
+            width: 200px;
+            height: 200px;
+            margin: 0 auto 2rem;
+            position: relative;
+        }
+
+        .profile-border {
+            width: 100%;
+            height: 100%;
+            border: 3px solid #8bc34a;
+            border-radius: 20px;
+            transform: rotate(45deg);
+            position: absolute;
+            top: 0;
+            left: 0;
+        }
+
+        .profile-image {
+            width: 100%;
+            height: 100%;
+            border-radius: 20px;
+            overflow: hidden;
+            position: relative;
+            z-index: 1;
+        }
+
+        .profile-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            background: #2a2420;
+        }
+
+        .hero-text h2 {
+            font-size: 1.3rem;
+            color: #aed581;
+            margin-bottom: 0.5rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .hero-text h1 {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            color: #8bc34a;
+            font-weight: 700;
+        }
+
+        .hero-text .subtitle {
+            font-size: 1.5rem;
+            color: #cddc39;
+            margin-bottom: 2rem;
+            font-style: italic;
+        }
+
+        .hero-text p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #d4c5b0;
+            max-width: 700px;
+            margin: 0 auto 2.5rem;
+        }
+
+        .social-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+            max-width: 400px;
+            margin: 0 auto 2.5rem;
+        }
+
+        .social-item {
+            aspect-ratio: 1;
+            border: 2px solid rgba(139, 195, 74, 0.3);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #8bc34a;
+            font-size: 1.5rem;
+            transition: all 0.3s;
+            text-decoration: none;
+            background: rgba(42, 36, 32, 0.5);
+        }
+
+        .social-item:hover {
+            background: #8bc34a;
+            color: #1a1612;
+            transform: scale(1.1);
+            box-shadow: 0 5px 20px rgba(139, 195, 74, 0.4);
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+            border: 2px solid;
+        }
+
+        .btn-primary {
+            background: #8bc34a;
+            color: #1a1612;
+            border-color: #8bc34a;
+        }
+
+        .btn-primary:hover {
+            background: #cddc39;
+            border-color: #cddc39;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(139, 195, 74, 0.3);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: #8bc34a;
+            border-color: #8bc34a;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(139, 195, 74, 0.1);
+            transform: translateY(-3px);
+        }
+
+        /* Sections */
+        section {
+            padding: 5rem 5%;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-number {
+            font-size: 1rem;
+            color: #8bc34a;
+            letter-spacing: 3px;
+            margin-bottom: 0.5rem;
+        }
+
+        .section-title {
+            font-size: 3rem;
+            color: #f5f5f0;
+            margin-bottom: 1rem;
+        }
+
+        .section-divider {
+            width: 100px;
+            height: 3px;
+            background: linear-gradient(to right, transparent, #8bc34a, transparent);
+            margin: 1rem auto 1.5rem;
+        }
+
+        .section-subtitle {
+            color: #d4c5b0;
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.7;
+        }
+
+        /* About - Timeline Style */
+        .timeline {
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: rgba(139, 195, 74, 0.3);
+            transform: translateX(-50%);
+        }
+
+        .timeline-item {
+            margin-bottom: 4rem;
+            position: relative;
+        }
+
+        .timeline-item:nth-child(odd) .timeline-content {
+            margin-left: auto;
+            margin-right: 0;
+            text-align: left;
+        }
+
+        .timeline-item:nth-child(even) .timeline-content {
+            margin-left: 0;
+            margin-right: auto;
+            text-align: right;
+        }
+
+        .timeline-content {
+            width: 45%;
+            background: rgba(42, 36, 32, 0.7);
+            padding: 2rem;
+            border-radius: 15px;
+            border: 2px solid rgba(139, 195, 74, 0.3);
+            position: relative;
+        }
+
+        .timeline-icon {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 60px;
+            background: #8bc34a;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #1a1612;
+            font-size: 1.5rem;
+            border: 4px solid #1a1612;
+        }
+
+        .timeline-title {
+            font-size: 1.8rem;
+            color: #8bc34a;
+            margin-bottom: 1rem;
+        }
+
+        .timeline-details {
+            color: #d4c5b0;
+            line-height: 1.8;
+        }
+
+        .timeline-details p {
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-details strong {
+            color: #f5f5f0;
+        }
+
+        /* Projects - Card Style Different */
+        .projects-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .project-item {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            margin-bottom: 5rem;
+            align-items: center;
+        }
+
+        .project-item:nth-child(even) {
+            direction: rtl;
+        }
+
+        .project-item:nth-child(even) > * {
+            direction: ltr;
+        }
+
+        .project-visual {
+            position: relative;
+            height: 300px;
+            background: linear-gradient(135deg, #8bc34a 0%, #cddc39 100%);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .project-visual::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: repeating-linear-gradient(
+                45deg,
+                transparent,
+                transparent 10px,
+                rgba(255,255,255,0.1) 10px,
+                rgba(255,255,255,0.1) 20px
+            );
+            animation: slide 20s linear infinite;
+        }
+
+        @keyframes slide {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(50px, 50px); }
+        }
+
+        .project-icon {
+            font-size: 5rem;
+            color: rgba(26, 22, 18, 0.5);
+            position: relative;
+            z-index: 1;
+        }
+
+        .project-info {
+            padding: 2rem;
+        }
+
+        .project-label {
+            font-size: 0.9rem;
+            color: #8bc34a;
+            letter-spacing: 2px;
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+        }
+
+        .project-name {
+            font-size: 2rem;
+            color: #f5f5f0;
+            margin-bottom: 1rem;
+        }
+
+        .project-desc {
+            color: #d4c5b0;
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+        }
+
+        .project-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+        }
+
+        .tag {
+            padding: 0.5rem 1rem;
+            background: rgba(139, 195, 74, 0.15);
+            border: 1px solid rgba(139, 195, 74, 0.3);
+            border-radius: 20px;
+            color: #aed581;
+            font-size: 0.9rem;
+        }
+
+        /* Contact - Split Layout */
+        .contact-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 4rem;
+        }
+
+        .contact-info {
+            padding: 2rem;
+        }
+
+        .contact-info h3 {
+            font-size: 2rem;
+            color: #8bc34a;
+            margin-bottom: 1.5rem;
+        }
+
+        .contact-info p {
+            color: #d4c5b0;
+            line-height: 1.8;
+            margin-bottom: 2rem;
+        }
+
+        .contact-methods {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .contact-method {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+            background: rgba(42, 36, 32, 0.5);
+            border-radius: 10px;
+            border: 1px solid rgba(139, 195, 74, 0.2);
+        }
+
+        .contact-method i {
+            font-size: 1.5rem;
+            color: #8bc34a;
+        }
+
+        .contact-method span {
+            color: #d4c5b0;
+        }
+
+        .contact-form {
+            background: rgba(42, 36, 32, 0.7);
+            padding: 2.5rem;
+            border-radius: 20px;
+            border: 2px solid rgba(139, 195, 74, 0.3);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        label {
+            display: block;
+            color: #aed581;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 1rem;
+            border-radius: 10px;
+            background: rgba(26, 22, 18, 0.8);
+            border: 1px solid rgba(139, 195, 74, 0.2);
+            color: #f5f5f0;
+            font-size: 1rem;
+            font-family: inherit;
+            transition: all 0.3s;
+        }
+
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: #8bc34a;
+            box-shadow: 0 0 0 3px rgba(139, 195, 74, 0.1);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .submit-btn {
+            width: 100%;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 2rem 5%;
+            border-top: 2px solid rgba(139, 195, 74, 0.2);
+            color: #8b7355;
+            margin-left: 250px;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            nav {
+                width: 100%;
+                height: auto;
+                flex-direction: row;
+                justify-content: space-between;
+                align-items: center;
+                padding: 1.5rem 2rem;
+                border-right: none;
+                border-bottom: 2px solid rgba(139, 195, 74, 0.3);
+            }
+
+            .logo {
+                margin-bottom: 0;
+            }
+
+            .nav-links {
+                flex-direction: row;
+                gap: 1rem;
+            }
+
+            .main-content {
+                margin-left: 0;
+                padding-top: 80px;
+            }
+
+            footer {
+                margin-left: 0;
+            }
+
+            .timeline::before {
+                left: 30px;
+            }
+
+            .timeline-content {
+                width: calc(100% - 80px);
+                margin-left: 80px !important;
+                text-align: left !important;
+            }
+
+            .timeline-icon {
+                left: 30px;
+                transform: translateX(0);
+            }
+
+            .project-item {
+                grid-template-columns: 1fr;
+            }
+
+            .project-item:nth-child(even) {
+                direction: ltr;
+            }
+
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero-text h1 {
+                font-size: 2.5rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .social-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Side Navigation -->
+    <nav>
+        <div class="logo">{ LJS }</div>
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <div class="main-content">
+        <!-- Hero Section -->
+        <section id="home" class="hero">
+            <div class="profile-section">
+                <div class="profile-image-wrapper">
+                    <div class="profile-border"></div>
+                    <div class="profile-image">
+                        <img src="https://i.ibb.co/Vc7cDVgB/Sarmiento-Lance-Jeremiah-N.jpg" alt="Lance Jeremiah Sarmiento" crossorigin="anonymous">
+                    </div>
+                </div>
+            </div>
+
+            <div class="hero-text">
+                <h2>Welcome, I am</h2>
+                <h1>Lance Jeremiah Sarmiento</h1>
+                <p class="subtitle">Aspiring Software & Web Developer</p>
+                <p>This portfolio showcases my journey in learning programming and software development. I am passionate about coding, anime, and manga, continuously working to enhance my skills through education and hands-on practice.</p>
+                
+                <div class="social-grid">
+                    <a href="https://www.facebook.com/JereMiMiMiMiMiMi" target="_blank" class="social-item" title="Facebook">
+                        <i class="fab fa-facebook-f"></i>
+                    </a>
+                    <a href="https://tiktok.com/@daezeanizy" target="_blank" class="social-item" title="TikTok">
+                        <i class="fab fa-tiktok"></i>
+                    </a>
+                    <a href="mailto:sarmientolancejeremiah@gmail.com" class="social-item" title="Email">
+                        <i class="fas fa-envelope"></i>
+                    </a>
+                    <a href="tel:09532839829" class="social-item" title="Phone">
+                        <i class="fas fa-phone"></i>
+                    </a>
+                </div>
+
+                <div class="hero-buttons">
+                    <a href="#projects" class="btn btn-primary">View My Work</a>
+                    <a href="#contact" class="btn btn-secondary">Get In Touch</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section - Timeline -->
+        <section id="about">
+            <div class="section-header">
+                <div class="section-number">01</div>
+                <h2 class="section-title">My Journey</h2>
+                <div class="section-divider"></div>
+                <p class="section-subtitle">A Computer Science student passionate about programming and development, continuously learning and growing through academic studies and practical application.</p>
+            </div>
+
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-icon"><i class="fas fa-user"></i></div>
+                    <div class="timeline-content">
+                        <h3 class="timeline-title">Personal Information</h3>
+                        <div class="timeline-details">
+                            <p><strong>Name:</strong> Lance Jeremiah N. Sarmiento</p>
+                            <p><strong>Age:</strong> 18 years old</p>
+                            <p><strong>Date of Birth:</strong> May 17, 2007</p>
+                            <p><strong>Location:</strong> INC Compound, Paule 2, Rizal, Laguna</p>
+                            <p><strong>Phone:</strong> 09532839829</p>
+                            <p><strong>Email:</strong> sarmientolancejeremiah@gmail.com</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-icon"><i class="fas fa-school"></i></div>
+                    <div class="timeline-content">
+                        <h3 class="timeline-title">Elementary Education</h3>
+                        <div class="timeline-details">
+                            <p><strong>School:</strong> San Jose Elementary School</p>
+                            <p><strong>Years:</strong> 2013 - 2019</p>
+                            <p><strong>Location:</strong> San Felix, Batangas</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-icon"><i class="fas fa-book-open"></i></div>
+                    <div class="timeline-content">
+                        <h3 class="timeline-title">Secondary Education</h3>
+                        <div class="timeline-details">
+                            <p><strong>School:</strong> Prudencia D Fule Memorial National High School</p>
+                            <p><strong>Years:</strong> 2019 - 2025</p>
+                            <p><strong>Location:</strong> Maharlika Highway, San Nicolas, San Pablo City, Laguna</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-icon"><i class="fas fa-graduation-cap"></i></div>
+                    <div class="timeline-content">
+                        <h3 class="timeline-title">College Education</h3>
+                        <div class="timeline-details">
+                            <p><strong>University:</strong> Laguna State Polytechnic University</p>
+                            <p><strong>Degree:</strong> Bachelor of Science in Computer Science</p>
+                            <p><strong>Years:</strong> 2025 - Present</p>
+                            <p><strong>Location:</strong> Del Remedio, San Pablo City, Laguna</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-icon"><i class="fas fa-code"></i></div>
+                    <div class="timeline-content">
+                        <h3 class="timeline-title">Skills & Interests</h3>
+                        <div class="timeline-details">
+                            <p><strong>Currently Learning:</strong> HTML, C#</p>
+                            <p><strong>Career Goal:</strong> Software & Web Developer</p>
+                            <p><strong>Hobbies:</strong> Watching anime, Reading manga</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects Section -->
+        <section id="projects">
+            <div class="section-header">
+                <div class="section-number">02</div>
+                <h2 class="section-title">Featured Work</h2>
+                <div class="section-divider"></div>
+                <p class="section-subtitle">A showcase of projects I've built while learning and developing my programming skills</p>
+            </div>
+
+            <div class="projects-container">
+                <div class="project-item">
+                    <div class="project-visual">
+                        <div class="project-icon"><i class="fas fa-terminal"></i></div>
+                    </div>
+                    <div class="project-info">
+                        <div class="project-label">Console Application</div>
+                        <h3 class="project-name">Wordle Game</h3>
+                        <p class="project-desc">A console-based implementation of the popular Wordle game. Players have 6 attempts to guess the correct word, with feedback provided for each guess indicating correct letters and positions.</p>
+                        <div class="project-tags">
+                            <span class="tag">C#</span>
+                            <span class="tag">Console App</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-item">
+                    <div class="project-visual">
+                        <div class="project-icon"><i class="fas fa-ship"></i></div>
+                    </div>
+                    <div class="project-info">
+                        <div class="project-label">School Project</div>
+                        <h3 class="project-name">Battleships Game</h3>
+                        <p class="project-desc">A digital implementation of the classic Battleships board game. This project is being developed as part of my coursework, featuring grid-based gameplay and strategic ship placement.</p>
+                        <div class="project-tags">
+                            <span class="tag">C#</span>
+                            <span class="tag">In Progress</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-item">
+                    <div class="project-visual">
+                        <div class="project-icon"><i class="fas fa-globe"></i></div>
+                    </div>
+                    <div class="project-info">
+                        <div class="project-label">Personal Project</div>
+                        <h3 class="project-name">Portfolio Website</h3>
+                        <p class="project-desc">This personal portfolio website showcasing my skills, projects, and journey as a Computer Science student. Built using HTML, CSS, and JavaScript.</p>
+                        <div class="project-tags">
+                            <span class="tag">HTML</span>
+                            <span class="tag">CSS</span>
+                            <span class="tag">JavaScript</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact">
+            <div class="section-header">
+                <div class="section-number">03</div>
+                <h2 class="section-title">Let's Connect</h2>
+                <div class="section-divider"></div>
+                <p class="section-subtitle">Have a project in mind or just want to chat? Feel free to reach out!</p>
+            </div>
+
+            <div class="contact-container">
+                <div class="contact-info">
+                    <h3>Get in Touch</h3>
+                    <p>I'm always open to discussing new projects, creative ideas, or opportunities to be part of your vision.</p>
+                    
+                    <div class="contact-methods">
+                        <div class="contact-method">
+                            <i class="fas fa-envelope"></i>
+                            <span>sarmientolancejeremiah@gmail.com</span>
+                        </div>
+                        <div class="contact-method">
+                            <i class="fas fa-phone"></i>
+                            <span>09532839829</span>
+                        </div>
+                        <div class="contact-method">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>Rizal, Laguna</span>
+                        </div>
+                    </div>
+                </div>
+
+                <form class="contact-form">
+                    <div class="form-group">
+                        <label>Your Name</label>
+                        <input type="text" placeholder="Enter your name" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Email Address</label>
+                        <input type="email" placeholder="Enter your email" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Message</label>
+                        <textarea placeholder="Write your message here..." required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary submit-btn">Send Message</button>
+                </form>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer>
+            <p>&copy; 2026 Lance Jeremiah Sarmiento. Crafted with passion and dedication.</p>
+        </footer>
+    </div>
+
+    <script>
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // Form submission
+        document.querySelector('.contact-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Thank you for reaching out! I will get back to you soon. (Note: This is a demo form)');
+            this.reset();
+        });
+    </script>
+</body>
+</html>
